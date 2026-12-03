@@ -415,6 +415,12 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:4px
 .legal-updated{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 footer{padding:40px 0 56px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--mute);font-size:14.5px}
+footer .sponsor{flex-basis:100%;display:flex;align-items:center;gap:14px;padding-bottom:26px;margin-bottom:6px;border-bottom:1px solid var(--line);color:var(--mute)}
+footer .sponsor img{width:46px;height:auto;flex:none}
+footer .sponsor span{display:flex;flex-direction:column;line-height:1.3}
+footer .sponsor small{font-size:12.5px}
+footer .sponsor b{color:var(--ink);font-weight:600;font-size:15px}
+footer .sponsor:hover b{text-decoration:underline;text-underline-offset:3px}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
@@ -568,6 +574,7 @@ input[type=range]{height:24px}
   .acc summary{font-size:17px;padding:16px 0}
   footer{padding:28px 0 40px}
   footer .wrap{flex-direction:column;align-items:flex-start;gap:12px}
+  footer .sponsor{align-self:stretch;padding-bottom:20px}
 }
 
 
@@ -623,10 +630,9 @@ input[type=range]{height:24px}
 .hero .lede{max-width:34em;margin:0 auto}
 .hw{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:1}
 .hw path{stroke:#9DBCF7;stroke-width:1.6}
+@media (max-width:640px){.hw{opacity:.4}}
+.q p a{color:var(--blue);text-underline-offset:3px}
 .hero .perks{grid-template-columns:repeat(4,auto);justify-content:center;gap:14px 34px;max-width:none;margin-top:34px;padding-top:0;border-top:0;text-align:left}
-.peek{display:inline-flex;align-items:center;gap:8px;margin-top:30px;font-weight:600;font-size:15.5px;color:var(--blue);text-decoration:none;padding:10px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);transition:transform .2s}
-.peek .ico{width:16px;height:16px;transform:rotate(90deg)}
-.peek:hover{transform:translateY(2px)}
 .tour{padding-top:clamp(20px,2.5vw,36px)}
 .tour .tour-grid{margin-top:8px}
 .final .avail{margin:0 auto 26px;position:relative;text-align:left;color:var(--ink)}
@@ -636,7 +642,6 @@ input[type=range]{height:24px}
   .hero{padding:26px 0 22px}
   .hero h1{font-size:clamp(50px,14vw,64px);margin:14px 0 14px}
   .hero .perks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;margin-top:22px;width:100%}
-  .peek{margin-top:20px;font-size:14.5px;padding:9px 14px}
   .tour{padding-top:16px}
   .how{padding-top:44px}
   .final .avail{margin-bottom:20px}
@@ -711,7 +716,6 @@ input[type=range]{height:24px}
         <div><span class="pt"><svg class="ico"><use href="#i-user-off"/></svg></span><p><b>No account</b><small>Open it and go</small></p></div>
         <div><span class="pt"><svg class="ico"><use href="#i-ad-off"/></svg></span><p><b>No ads</b><small>Not now, not ever</small></p></div>
       </div>
-    <a class="peek rv d3" href="#screens">See inside the app <svg class="ico"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
@@ -997,6 +1001,7 @@ input[type=range]{height:24px}
       <details class="q"><summary>Does it work where I live?<span class="pl"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>RideCast is built for New Zealand and works for any town or city you choose. More countries are on the way.</p></details>
       <details class="q"><summary>Is it free?<span class="pl"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>Yes. The daily score, forecast, alerts and ride log are free. Commuter Mode is an optional upgrade for people who ride to work and back.</p></details>
       <details class="q"><summary>Do I need an account?<span class="pl"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No account and no login. Your ride log stays on your phone.</p></details>
+        <details class="q"><summary>Who makes RideCast?<span class="pl"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>RideCast is made in Aotearoa by Vida Group Limited, a small independent team. We're a proud sponsor of <a href="https://www.racnz.co.nz" target="_blank" rel="noopener">Riders Against Cancer</a>, the New Zealand motorbike charity raising money for cancer causes. Questions or ideas? Email <a href="mailto:support@ridecast.co">support@ridecast.co</a>.</p></details>
     </div>
   </div>
 </section>
@@ -1106,6 +1111,7 @@ input[type=range]{height:24px}
 
 <footer>
   <div class="wrap">
+    <a class="sponsor" href="https://www.racnz.co.nz" target="_blank" rel="noopener"><img src="img/v3/rac-badge.png" alt="Riders Against Cancer" width="161" height="181" loading="lazy"><span><small>Proud sponsor of</small><b>Riders Against Cancer</b></span></a>
     <a class="logo" href="#top" aria-label="RideCast home"><img class="wm" src="img/v3/wordmark-ink.png" alt="RideCast" width="105" height="20" style="height:20px"></a>
     <nav aria-label="Footer"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#support">Support</a><a href="mailto:support@ridecast.co">support@ridecast.co</a></nav>
     <span>© 2026 Vida Group Limited · Made in Aotearoa</span>
