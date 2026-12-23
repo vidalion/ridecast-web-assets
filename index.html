@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6762062579">
 <title>RideCast — Should you ride today?</title>
 <meta name="description" content="RideCast turns the forecast into one clear answer: should you ride today? A personal ride score for cyclists and motorbike riders, built for New Zealand weather. Free on iPhone and Android.">
 <link rel="canonical" href="https://ridecast.co/">
@@ -30,14 +31,13 @@
 <style>
 @font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:"Instrument";font-style:italic;src:url(fonts/instrument-italic.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"GeistMono";src:url(fonts/geistmono.woff2) format("woff2");font-weight:400 600;font-display:swap}
 
 :root{
-  --paper:#F4F6FA; --card:#FFFFFF; --ink:#0B1220; --ink2:#3A4458; --mute:#6B7487; --line:#E3E8F0;
+  --paper:#F4F6FA; --card:#FFFFFF; --ink:#0B1220; --ink2:#3A4458; --mute:#596275; --line:#E3E8F0;
   --blue:#2563EB; --blue-d:#1D4ED8; --sky:#DCE8FF; --navy:#0A1633; --navy2:#13244D;
-  --go:#16A34A; --go-bg:#E5F6EC; --maybe:#D97706; --maybe-bg:#FDF1E1; --stay:#DC2626; --stay-bg:#FDE8E8;
+  --go:#15803D; --go-bg:#E5F6EC; --maybe:#B45309; --maybe-bg:#FDF1E1; --stay:#C81E1E; --stay-bg:#FDE8E8;
   --r:28px; --gut:clamp(16px,4vw,40px); --max:1240px;
-  --sans:"Bricolage",ui-sans-serif,system-ui,sans-serif; --serif:"Instrument",Georgia,serif; --mono:"GeistMono",ui-monospace,Menlo,monospace;
+  --sans:"Bricolage",ui-sans-serif,system-ui,sans-serif; --serif:"Instrument",Georgia,serif; --mono:var(--sans);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
@@ -273,7 +273,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:4px
 .leg .ring circle{stroke-width:9}.leg .ring .bg{stroke:rgba(255,255,255,.25)}.leg .ring .fg{stroke:#fff}
 .leg .ring .val b{font-size:22px}
 .leg .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;background:rgba(255,255,255,.18);padding:4px 9px;border-radius:99px}
-.leg h4{font-size:22px;letter-spacing:-.02em;margin:6px 0 2px}
+.leg h3{font-size:22px;letter-spacing:-.02em;margin:6px 0 2px}
 .leg p{font-size:14.5px;opacity:.9}
 @media (max-width:900px){.cgrid{grid-template-columns:1fr}.commute{border-radius:32px}}
 
@@ -533,7 +533,7 @@ input[type=range]{height:24px}
   .legtabs button{font-size:13.5px;padding:8px}
   .leg{padding:12px 14px;gap:12px;margin-top:10px}
   .leg .ring{width:54px;height:54px}.leg .ring .val b{font-size:18px}
-  .leg h4{font-size:18px;margin:4px 0 0}.leg p{font-size:13px}
+  .leg h3{font-size:18px;margin:4px 0 0}.leg p{font-size:13px}
   .wlabel{font-size:10px;right:8px;bottom:8px}
   /* morning */
   .mgrid{gap:24px}
@@ -721,6 +721,168 @@ input[type=range]{height:24px}
 }
 @media (max-width:520px){.trio .phone{--w:200px}.trio{height:380px}}
 @media (prefers-reduced-motion:reduce){.blobs i,.scores .track{animation:none!important}.screens-panel,.screens-panel .scr img{transition:none}}
+
+/* ================= Dec 2026 polish: phones first ================= */
+/* Content is never hidden waiting for a script: on a busy phone whole sections stayed blank. */
+.rv{opacity:1;transform:none;transition:none}
+.notif{opacity:1;transform:none}
+.lock.in .notif{animation:drop .6s cubic-bezier(.2,.8,.2,1)}
+.lock.in .notif.n2{animation-duration:.8s}
+@keyframes drop{from{transform:translateY(-18px)}to{transform:none}}
+.feed div{animation:none}.bar .fl{animation:none}.hex{animation:none}
+
+/* One label style, in the text face and sentence case */
+.mono,.kick,.bar,.wlabel,.leg .tag,.verdict,.why em,.opt span,.sub-form label,.legal-updated,.ring .val small,.limits,.cur button{letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.kick{font-size:17px;font-weight:600}
+.kick::before{content:none}
+.mono{font-size:15px;font-weight:600}
+.bar,.wlabel,.leg .tag,.verdict,.why em,.opt span,.sub-form label,.legal-updated{font-weight:600}
+.sub-form label{font-size:15px}
+.why em{font-size:13px}
+.hero .kick{color:var(--ink2)}
+/* html already leaves room for the bar; doing it twice stopped menu links 84px short */
+section{scroll-margin-top:0}
+h2{text-wrap:balance}.hero .lede,.step p,.fact span{text-wrap:pretty}
+.store .t{text-align:left}
+
+/* Hero colour: painted once, not five blurred layers animating behind the text */
+.hero{background:radial-gradient(46% 40% at 4% 14%,rgba(191,214,255,.75),transparent 70%),radial-gradient(38% 34% at 92% 6%,rgba(200,240,214,.7),transparent 70%),radial-gradient(42% 40% at 98% 62%,rgba(199,218,255,.7),transparent 70%),radial-gradient(36% 34% at 4% 76%,rgba(253,231,200,.75),transparent 70%)}
+
+/* Menu */
+.nav-end{display:flex;align-items:center;gap:8px}
+.burger{-webkit-tap-highlight-color:transparent;display:none;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);position:relative}
+.burger i{position:absolute;left:13px;right:13px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,top .2s}
+.burger i:first-child{top:17px}.burger i:last-child{top:24px}
+.burger[aria-expanded=true] i{top:20.5px;transform:rotate(45deg)}.burger[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+.menu[hidden]{display:none}
+.menu{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);padding:6px var(--gut) 16px;display:grid;box-shadow:0 30px 40px -30px rgba(11,18,32,.35);max-height:calc(100svh - 72px);overflow:auto}
+.menu a{display:flex;align-items:center;min-height:50px;font-size:19px;font-weight:600;letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid var(--line)}
+.menu a:last-child{border-bottom:0}
+.nav.open{background:#fff}
+@media (max-width:1000px){.nav ul{display:none}.burger{display:block}.nav .btn{height:44px;padding:0 18px;font-size:15.5px}.nav .btn .ico{display:none}}
+@media (min-width:1001px){.menu{display:none}}
+
+/* Example scores: say they are examples */
+.scores{display:flex;align-items:center;-webkit-mask:none;mask:none}
+.scores .eg{position:relative;z-index:2;flex:none;font-size:14.5px;font-weight:600;color:var(--mute);background:#fff;padding:9px 16px 9px var(--gut);box-shadow:14px 0 14px -4px #fff}
+
+/* Every control is at least 44px to touch */
+.seg button,.legtabs button,.cur button,.tabs button{min-height:44px}
+.cur button{padding:8px 18px;font-size:15px;font-weight:600}
+footer nav a,footer>.wrap>.logo{display:inline-flex;align-items:center;min-height:44px}
+.q p a,.acc-body a{padding:6px 0}
+input[type=range]{height:44px;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{width:30px;height:30px;margin-top:-11px}
+input[type=range]::-moz-range-thumb{width:28px;height:28px}
+.ctl{padding:8px 0 2px}
+.ctl .hint{margin:-8px 0 6px}
+.plan.free .btn{background:var(--ink);color:#fff}
+.screens-panel .kick,.scr-copy .mono{color:#fff}
+.legtabs button,.seg button{color:var(--ink2)}
+
+@media (max-width:900px){
+  .kick{font-size:15.5px}
+  h2{font-size:clamp(33px,9.4vw,46px);line-height:1}
+  .lede{font-size:17px}
+  .step p,.cell p{font-size:16px}
+  .mono,.fact span,.opt span,.opt i,.limits,.why em,.bar,.week div{font-size:13px}
+  .leg .tag,.wlabel,.result .verdict{font-size:12.5px}
+  .leg p,.notif p{font-size:14.5px}
+  .store small{font-size:12px}
+  .ctl output{font-size:14.5px}
+  .opt{padding:10px}
+  /* the answer sits closer to the question: phone screen visible without scrolling */
+  .hero{padding-top:20px}
+  .hero h1{margin:8px auto 14px}
+  .hero .lede{margin-bottom:20px;max-width:23em}
+  .hero .badges{gap:8px;flex-wrap:nowrap}
+  .hero .store{flex:0 1 178px;min-width:0;padding:0 12px;justify-content:center}
+  .hero .store b{font-size:clamp(15px,4.5vw,18px);white-space:nowrap}.hero .store small{white-space:nowrap}
+  .hero .perks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:18px}
+  .hero .perks div{gap:6px}
+  .hero .perks .pt{width:auto;height:auto;background:none;border:0;box-shadow:none}
+  .hero .perks small{display:none}
+  .hero .perks b{font-size:15px;font-weight:600}
+  .trio{margin-top:26px}
+  .screens-panel{margin-top:0;padding:32px 20px 0}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;margin:20px -20px 18px;padding:3px 20px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+  .scr-copy{padding-bottom:0;margin-bottom:22px}
+  .scr-copy h3{font-size:27px}.scr-copy p{font-size:17px;margin-top:8px}.scr-copy .mono{margin-top:6px}
+  .fact b{font-size:15.5px}
+  .legal{padding-bottom:0}
+  .final .badges{gap:8px}
+  .final h2{margin-top:4px}
+  footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+  footer nav{gap:0 20px}
+}
+/* Grid children may shrink, so the swipe row scrolls inside the panel instead of widening it */
+.screens-panel>div{min-width:0}
+.nav .btn{white-space:nowrap;flex:none}.burger{flex:none}
+.leg.go{background:#166534}.leg.maybe{background:#9A3F07}.leg p{opacity:1}.leg .tag{background:rgba(0,0,0,.2)}
+.ok{color:#12632F}.close{color:#8F3E06}.over{color:#A81616}
+.store small{font-size:12px;opacity:.85}
+.fact span{display:block;line-height:1.4;margin-top:2px}
+@media (min-width:1001px){.hero .perks{max-width:1020px}}
+@media (min-width:901px){.tabs{gap:6px}.tabs button{padding:10px 13px;gap:7px}.week div,.opt span{font-size:13px}}
+@media (max-width:900px){.screens-panel{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:359px){.nav .wrap{gap:10px}.logo img.wm{height:19px}.nav-end{gap:6px}.opts{grid-template-columns:1fr}.opt{display:flex;align-items:baseline;gap:8px}.opt b{margin:0 0 0 auto}.hero .store svg{width:20px;height:20px}.hero .store{padding:0 8px;gap:7px}.nav .btn{padding:0 14px}}
+@media (max-width:900px) and (orientation:landscape) and (max-height:480px){.result{position:relative;top:0}}
+
+/* Examples: whole cards that swap in place. A moving strip always had one sliced at each edge. */
+.scores{display:block;overflow:visible;padding:26px 0;-webkit-mask:none;mask:none}
+.scores .track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:auto;max-width:1080px;margin:0 auto;padding:0 20px;animation:none;transition:opacity .3s}
+.scores .track.out{opacity:0}
+.scores .sc{display:grid;white-space:normal;border-radius:20px;line-height:1.35;grid-template-columns:auto 1fr;gap:1px 14px;padding:14px 18px;align-items:center}
+.scores .sc:nth-child(n+4){display:none}
+@media (max-width:960px){.scores .track{grid-template-columns:repeat(2,minmax(0,1fr))}.scores .sc:nth-child(n+3){display:none}}
+@media (max-width:640px){.scores{padding:20px 0}.scores .track{grid-template-columns:minmax(0,380px);justify-content:center}.scores .sc:nth-child(n+2){display:none}}
+.scores .sc b{grid-row:1/3;min-width:48px;height:48px;border-radius:50%;font-size:17px;padding:0}
+.scores .sc em{font-size:16px}
+.scores .eg{background:none;box-shadow:none;padding:0;margin:0 0 12px;text-align:center}
+
+/* Room to breathe at the top */
+.hero{padding-top:92px}
+.hero h1{margin:20px auto 28px}
+.hero .badges{margin-top:6px}
+
+/* Three whole phones, inside the screen at every size */
+.trio{--pw:270px;display:flex;justify-content:center;align-items:center;height:auto;margin:60px auto 0;padding-bottom:72px;max-width:none}
+.trio .phone{position:relative;top:auto;left:auto;flex:none}
+.trio .p1,.trio .p3{--w:calc(var(--pw)*.84)}.trio .p2{--w:var(--pw);transform:none}
+.trio .p1{transform:rotate(-6deg);margin-right:calc(var(--pw)*-.16)}.trio .p3{transform:rotate(6deg);margin-left:calc(var(--pw)*-.16)}
+.hero::after{content:none}
+/* Whole phone in the app panel too */
+.screens-panel{padding-bottom:56px;align-items:center}
+.screens-panel .phone{--w:290px;margin:0}
+.scr-copy{padding-bottom:0}
+@media (max-width:900px){
+  .hero{padding-top:52px}
+  .hero .kick{margin-bottom:4px}
+  .hero h1{margin:12px auto 20px}
+  .hero .lede{margin-bottom:26px}
+  .hero .perks{margin-top:24px;gap:10px 20px}
+  .trio{--pw:min(46vw,250px);margin-top:44px;padding-bottom:48px}
+  .trio .p1,.trio .p3{--w:calc(var(--pw)*.8)}.trio .p1{margin-right:calc(var(--pw)*-.42)}.trio .p3{margin-left:calc(var(--pw)*-.42)}
+  .screens-panel{padding:36px 20px 40px}
+  .screens-panel .stage2{height:auto;overflow:visible}
+  .screens-panel .phone{--w:min(250px,70vw)}
+  /* tabs wrap: all five in view, none sliced */
+  .tabs{flex-wrap:wrap;overflow:visible;margin:22px 0 22px;padding:0;gap:8px}
+  .tabs button{padding:10px 14px;font-size:15px}.tabs button i{display:none}
+  /* how it works: three rows in one card instead of cards running off the side */
+  .steps{display:block;overflow:visible;margin:0;padding:4px 18px;background:#fff;border:1px solid var(--line);border-radius:24px}
+  .step{display:grid;grid-template-columns:34px 1fr;column-gap:10px;padding:20px 0;border:0;border-radius:0;background:none}
+  .step+.step{border-top:1px solid var(--line)}
+  .step .viz{display:none}.step .num{grid-row:1/3;line-height:.9}
+}
+/* The lock screen grows with its notifications; a fixed shape cut the second one off on small phones */
+.lock{aspect-ratio:auto;min-height:min(520px,60vw)}
+@media (max-width:900px){.lock{min-height:0;padding-bottom:34px}}
+.scores .sc>span{align-self:start}
+@media (max-width:1100px){.scores .sc>span{min-height:2.7em}}
+@media (min-width:380px) and (max-width:640px){.scores .sc>span{min-height:0;white-space:nowrap;font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -765,20 +927,19 @@ input[type=range]{height:24px}
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul></nav>
-    <a class="btn" href="#download">Get the app <svg class="ico"><use href="#i-arrow"/></svg></a>
+    <div class="nav-end">
+      <a class="btn" data-get href="#download">Get the app <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+  <div class="menu" id="menu" hidden>
+    <a href="#screens">The app</a><a href="#commuter">Commuter Mode</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#support">Support</a>
   </div>
 </header>
 
 <main id="top">
 <!-- HERO -->
 <section class="hero">
-  <div class="blobs" aria-hidden="true">
-    <i style="--c:#BFD6FF;--s:520px;--x:-6%;--y:4%;--d:19s;--dx:60px;--dy:40px"></i>
-    <i style="--c:#C8F0D6;--s:420px;--x:70%;--y:-4%;--d:23s;--dx:-70px;--dy:50px"></i>
-    <i style="--c:#D7E4FF;--s:460px;--x:72%;--y:44%;--d:21s;--dx:50px;--dy:-60px"></i>
-    <i style="--c:#FDE7C8;--s:340px;--x:4%;--y:56%;--d:25s;--dx:-40px;--dy:-50px"></i>
-    <i style="--c:#C9DCFF;--s:360px;--x:40%;--y:30%;--d:27s;--dx:80px;--dy:30px"></i>
-  </div>
   <svg class="winds hw" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-60 90 C 200 50, 420 130, 700 90 S 1100 60, 1280 90"/>
     <path d="M-60 200 C 260 160, 520 240, 820 190 S 1140 180, 1280 210"/>
@@ -786,9 +947,9 @@ input[type=range]{height:24px}
     <path d="M-60 430 C 240 400, 460 470, 740 430 S 1100 410, 1280 440"/>
   </svg>
   <div class="wrap">
-    <span class="kick rv">For cyclists &amp; motorbike riders</span>
+    <span class="kick rv">For cyclists and motorbike riders</span>
     <h1 class="rv d1">Should you ride <span class="it">today?</span></h1>
-    <p class="lede rv d2">RideCast reads the forecast like a rider. Wind, gusts, rain and how it really feels, checked against your own limits and turned into one score and one clear answer.</p>
+    <p class="lede rv d2">RideCast checks the wind, gusts, rain and temperature against your own limits, then gives you one score and one clear answer.</p>
     <div class="badges rv d2"><a class="store" href="https://apps.apple.com/nz/app/ridecast-ride-smarter/id6762062579"><svg viewBox="0 0 24 24" fill="#000"><path d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg><span class="t"><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=co.ridecast.app"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M3.6 2.1C3.3 2.4 3.1 2.9 3.1 3.5v17c0 .6.2 1.1.5 1.4l.1.1L13.3 12.6v-.2L3.7 2z"/><path fill="#FBBC04" d="M16.5 15.8l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#34A853" d="M16.6 15.7L13.3 12.4 3.6 22.1c.4.4 1 .4 1.7.1z"/><path fill="#4285F4" d="M3.6 2.1l9.7 9.7 3.3-3.3-11.3-6.5c-.6-.4-1.2-.3-1.7.1"/></svg><span class="t"><small>Get it on</small><b>Google Play</b></span></a></div>
     <div class="perks rv d3">
         <div><span class="pt"><svg class="ico"><use href="#i-bike"/></svg></span><p><b>Bike or motorbike</b><small>Scored for how you ride</small></p></div>
@@ -797,22 +958,21 @@ input[type=range]{height:24px}
         <div><span class="pt"><svg class="ico"><use href="#i-ad-off"/></svg></span><p><b>No ads</b><small>Not now, not ever</small></p></div>
       </div>
     <div class="trio" aria-hidden="true">
-      <div class="phone p1"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/commuter.jpg" width="780" height="1585" alt=""></div></div>
-      <div class="phone p2"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/home.jpg" width="780" height="1585" alt=""></div></div>
-      <div class="phone p3"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/forecast.jpg" width="780" height="1585" alt=""></div></div>
+      <div class="phone p1"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/commuter-780.webp" srcset="img/v4/commuter-480.webp 480w, img/v4/commuter-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt=""></div></div>
+      <div class="phone p2"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/home-780.webp" srcset="img/v4/home-480.webp 480w, img/v4/home-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt="" fetchpriority="high"></div></div>
+      <div class="phone p3"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/forecast-780.webp" srcset="img/v4/forecast-480.webp 480w, img/v4/forecast-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt=""></div></div>
     </div>
   </div>
 </section>
 
-<div class="scores" aria-hidden="true"><div class="track"><span class="sc" style="--c:var(--go)"><b>92</b><em>Wellington</em>Go ride · light winds, dry until 5pm</span><span class="sc" style="--c:var(--maybe)"><b>64</b><em>Christchurch</em>Ride home · headwind, leave by 4:30</span><span class="sc" style="--c:var(--go)"><b>88</b><em>Auckland</em>Ride in · tailwind, leave at 7:10</span><span class="sc" style="--c:var(--stay)"><b>31</b><em>Dunedin</em>Stay in · gusts to 70 km/h</span><span class="sc" style="--c:var(--go)"><b>95</b><em>Hamilton</em>Go ride · best time 6 to 10am</span><span class="sc" style="--c:var(--maybe)"><b>58</b><em>Nelson</em>Showers from 3pm · beat the rain</span><span class="sc" style="--c:var(--go)"><b>81</b><em>Tauranga</em>Go ride · warm, 22°</span><span class="sc" style="--c:var(--go)"><b>90</b><em>Napier</em>Ride in · dry all morning</span><span class="sc" style="--c:var(--go)"><b>92</b><em>Wellington</em>Go ride · light winds, dry until 5pm</span><span class="sc" style="--c:var(--maybe)"><b>64</b><em>Christchurch</em>Ride home · headwind, leave by 4:30</span><span class="sc" style="--c:var(--go)"><b>88</b><em>Auckland</em>Ride in · tailwind, leave at 7:10</span><span class="sc" style="--c:var(--stay)"><b>31</b><em>Dunedin</em>Stay in · gusts to 70 km/h</span><span class="sc" style="--c:var(--go)"><b>95</b><em>Hamilton</em>Go ride · best time 6 to 10am</span><span class="sc" style="--c:var(--maybe)"><b>58</b><em>Nelson</em>Showers from 3pm · beat the rain</span><span class="sc" style="--c:var(--go)"><b>81</b><em>Tauranga</em>Go ride · warm, 22°</span><span class="sc" style="--c:var(--go)"><b>90</b><em>Napier</em>Ride in · dry all morning</span></div></div>
+<div class="scores" aria-hidden="true"><p class="eg">Example scores</p><div class="track"><span class="sc" style="--c:var(--go)"><b>92</b><em>Wellington</em><span>Go ride · light winds, dry until 5pm</span></span><span class="sc" style="--c:var(--maybe)"><b>64</b><em>Christchurch</em><span>Ride home · headwind, leave by 4:30</span></span><span class="sc" style="--c:var(--go)"><b>88</b><em>Auckland</em><span>Ride in · tailwind, leave at 7:10</span></span><span class="sc" style="--c:var(--stay)"><b>31</b><em>Dunedin</em><span>Stay in · gusts to 70 km/h</span></span><span class="sc" style="--c:var(--go)"><b>95</b><em>Hamilton</em><span>Go ride · best time 6 to 10am</span></span><span class="sc" style="--c:var(--maybe)"><b>58</b><em>Nelson</em><span>Showers from 3pm · beat the rain</span></span><span class="sc" style="--c:var(--go)"><b>81</b><em>Tauranga</em><span>Go ride · warm, 22°</span></span><span class="sc" style="--c:var(--go)"><b>90</b><em>Napier</em><span>Ride in · dry all morning</span></span></div></div>
 
 <!-- TOUR -->
 <section class="tour" id="screens">
   <div class="wrap">
     <div class="screens-panel rv" id="sPanel">
       <div>
-        <span class="kick">Inside the app</span>
-        <h2 style="margin-top:16px;max-width:11em">Everything you need <span class="it">before</span> you clip in.</h2>
+        <h2 style="max-width:11em">Everything you need before you clip in.</h2>
         <div class="tabs" role="tablist" aria-label="Screens in the app">
           <button role="tab" data-s="0" style="--c:#2563EB"><i></i>Today</button>
           <button role="tab" data-s="1" style="--c:#4F46E5"><i></i>Forecast</button>
@@ -820,13 +980,13 @@ input[type=range]{height:24px}
           <button role="tab" data-s="3" style="--c:#0A1633"><i></i>Your limits</button>
           <button role="tab" data-s="4" style="--c:#D97706"><i></i>Ride log</button>
         </div>
-        <div class="scr-copy" aria-live="polite">
+        <div class="scr-copy" id="sPane" role="tabpanel" aria-live="off">
           <h3 id="sName">One score, every morning</h3>
           <span class="mono" id="sWhen">Today</span>
           <p id="sText">Open the app and the answer is the first thing you see: today's score, the verdict and a one-line reason.</p>
         </div>
       </div>
-      <div class="stage2"><div class="phone"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img id="sImg" src="img/v4/home.jpg" width="780" height="1585" alt="Today screen with a score of 100"></div></div></div>
+      <div class="stage2"><div class="phone"><div class="scr" style="--sb:#F2F4F7"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img id="sImg" src="img/v4/home-780.webp" srcset="img/v4/home-480.webp 480w, img/v4/home-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt="Today screen with a score of 100" fetchpriority="low"></div></div></div>
     </div>
   </div>
 </section>
@@ -836,7 +996,7 @@ input[type=range]{height:24px}
   <div class="wrap cgrid">
     <div>
       <span class="kick rv">Commuter Mode</span>
-      <h2 class="rv d1" style="margin:18px 0 22px">Same wind. <span class="it">Two</span> different rides.</h2>
+      <h2 class="rv d1" style="margin:18px 0 22px">Same wind. Two different rides.</h2>
       <p class="lede rv d2">Save your route and RideCast scores both rides, in and home, with the wind direction counted. A tailwind lifts your score. A headwind drops it.</p>
       <ul class="list rv d2">
         <li><span class="tile"><svg class="ico"><use href="#i-route"/></svg></span>Separate scores for your ride in and your ride home</li>
@@ -871,7 +1031,7 @@ input[type=range]{height:24px}
       </div>
       <div class="leg go" id="legCard">
         <div class="ring" style="--p:92"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><div class="val"><div><b id="legN">92</b></div></div></div>
-        <div><span class="tag" id="legTag">RIDE IN · GO</span><h4 id="legH">Leave at 7am</h4><p id="legP">Tailwind +6 pts · dry all morning</p></div>
+        <div><span class="tag" id="legTag">Ride in: go</span><h3 id="legH">Leave at 7am</h3><p id="legP">Tailwind +6 pts · dry all morning</p></div>
       </div>
     </div>
   </div>
@@ -881,12 +1041,12 @@ input[type=range]{height:24px}
 <section class="how" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="kick rv">How it works</span><h2 class="rv d1" style="margin-top:18px">A decision, <span class="it">not</span> a forecast.</h2></div>
+      <div><h2 class="rv d1">A decision, not a forecast.</h2></div>
       <p class="lede rv d2">Weather apps hand you numbers and leave the thinking to you. RideCast does the thinking, hour by hour, the way a rider would.</p>
     </div>
     <div class="steps">
       <article class="step rv">
-        <span class="num">01</span>
+        <span class="num">1</span>
         <div class="viz"><div class="feed">
           <div><svg class="ico"><use href="#i-wind"/></svg>Wind<b>9 km/h SE</b></div>
           <div><svg class="ico"><use href="#i-gust"/></svg>Gusts<b>25 km/h</b></div>
@@ -896,7 +1056,7 @@ input[type=range]{height:24px}
         <p>Wind, gusts, rain chance and amount, temperature and feels-like, for every hour you might ride.</p>
       </article>
       <article class="step rv d1">
-        <span class="num">02</span>
+        <span class="num">2</span>
         <div class="viz"><div class="bars">
           <div class="bar">Wind<div class="tr"><span class="fl" style="--v:30%"></span><span class="lm" style="--l:70%"></span></div></div>
           <div class="bar warn">Gusts<div class="tr"><span class="fl" style="--v:78%"></span><span class="lm" style="--l:70%"></span></div></div>
@@ -906,8 +1066,8 @@ input[type=range]{height:24px}
         <p>A breezy day for a motorbike can be a hard day on a bike. You set what's too windy, too wet or too cold.</p>
       </article>
       <article class="step rv d2">
-        <span class="num">03</span>
-        <div class="viz"><div class="ring" id="howRing" style="--p:0"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><div class="val"><div><b data-n="0">0</b><small>GO RIDE</small></div></div></div></div>
+        <span class="num">3</span>
+        <div class="viz"><div class="ring" id="howRing" style="--p:0"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><div class="val"><div><b data-n="0">0</b><small>Go ride</small></div></div></div></div>
         <h3>You get one clear answer</h3>
         <p>A score out of 100 and a verdict: go ride, rideable, or stay in. Plus the reasons, so you can trust it.</p>
       </article>
@@ -919,7 +1079,7 @@ input[type=range]{height:24px}
 <section class="try" id="try">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="kick rv">Try it</span><h2 class="rv d1" style="margin-top:18px">Drag the weather. <span class="it">Watch</span> the score.</h2></div>
+      <div><h2 class="rv d1">Drag the weather. Watch the score.</h2></div>
       <p class="lede rv d2">Move the sliders and see how RideCast thinks. Switch to motorbike and the same weather scores differently.</p>
     </div>
     <div class="lab">
@@ -936,7 +1096,7 @@ input[type=range]{height:24px}
       <div class="panel result rv d1" aria-live="polite">
         <span class="mono" style="color:var(--mute)">Your ride score</span>
         <div class="ring" id="labRing" style="--p:90"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><div class="val"><div><b id="labN">90</b></div></div></div>
-        <span class="verdict" id="labV"><i></i><span>GO RIDE</span></span>
+        <span class="verdict" id="labV"><i></i><span>Go ride</span></span>
         <h3 id="labT">Good riding. Get out there.</h3>
         <div class="why" id="labWhy"></div>
         <p class="fine">A simplified version of the RideCast score, with example limits. The app checks every hour of the day and uses limits you set.</p>
@@ -950,14 +1110,13 @@ input[type=range]{height:24px}
   <div class="wrap mgrid">
     <div class="lock rv" id="lock" aria-label="Example lock screen with RideCast notifications">
       <span class="sunup"></span>
-      <span class="date">Monday 23 November</span>
+      <span class="date" id="lockDate">Monday morning</span>
       <span class="time">6:45</span>
-      <div class="notif n1"><img src="img/v2/icon-512.png" alt=""><div><div class="h"><b>RideCast</b><span>now</span></div><p><strong>92 · Go ride.</strong> Light winds, dry until 5pm. Best time 6 to 10am.</p></div></div>
-      <div class="notif n2"><img src="img/v2/icon-512.png" alt=""><div><div class="h"><b>RideCast</b><span>Yesterday 7:00 pm</span></div><p>Tomorrow looks good: 92 · Go ride. Rain arrives after 5pm.</p></div></div>
+      <div class="notif n1"><img src="img/v2/icon-120.webp" alt="" loading="lazy"><div><div class="h"><b>RideCast</b><span>now</span></div><p><strong>92 · Go ride.</strong> Light winds, dry until 5pm. Best time 6 to 10am.</p></div></div>
+      <div class="notif n2"><img src="img/v2/icon-120.webp" alt="" loading="lazy"><div><div class="h"><b>RideCast</b><span>Yesterday 7:00 pm</span></div><p>Tomorrow looks good: 92 · Go ride. Rain arrives after 5pm.</p></div></div>
     </div>
     <div>
-      <span class="kick rv">Morning alert</span>
-      <h2 class="rv d1" style="margin:18px 0 22px">Know <span class="it">before</span> the kettle boils.</h2>
+      <h2 class="rv d1" style="margin:18px 0 22px">Know before the kettle boils.</h2>
       <p class="lede rv d2">One notification at the time you choose, with today's score and what to expect. No need to open the app on a good day.</p>
       <div class="facts">
         <div class="fact rv"><svg class="ico"><use href="#i-bell"/></svg><b>Your time, your days</b><span>Plus an optional heads-up the evening before</span></div>
@@ -972,8 +1131,7 @@ input[type=range]{height:24px}
 <!-- BENTO -->
 <section class="bento" id="more">
   <div class="wrap">
-    <span class="kick rv">Built for riders</span>
-    <h2 class="rv d1" style="margin-top:18px;max-width:13em">Small things that make it <span class="it">yours.</span></h2>
+    <h2 class="rv d1" style="max-width:13em">Small things that make it yours.</h2>
     <div class="bgrid">
       <div class="cell c-rider rv">
         <h3>Bicycle or motorbike</h3>
@@ -1013,7 +1171,7 @@ input[type=range]{height:24px}
 <section class="pricing" id="pricing">
   <div class="wrap">
     <div class="sec-head">
-      <div><span class="kick rv">Pricing</span><h2 class="rv d1" style="margin-top:18px">Free to ride. <span class="it">Upgrade</span> to commute.</h2></div>
+      <div><h2 class="rv d1">Free to ride. Upgrade to commute.</h2></div>
       <div class="rv d2" style="justify-self:end"><div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="NZD" aria-pressed="true">NZ$</button><button type="button" data-cur="GBP" aria-pressed="false">£ GBP</button><button type="button" data-cur="USD" aria-pressed="false">US$</button></div></div>
     </div>
     <div class="plans">
@@ -1028,7 +1186,7 @@ input[type=range]{height:24px}
           <li><svg class="ico"><use href="#i-check"/></svg>Morning ride alert</li>
           <li><svg class="ico"><use href="#i-check"/></svg>Ride log, streaks and 50 badges</li>
         </ul>
-        <a class="btn" href="#download">Download free</a>
+        <a class="btn" data-get href="#download">Download free</a>
       </div>
       <div class="plan pro rv d1">
         <span class="mono">Commuter Mode</span>
@@ -1042,7 +1200,7 @@ input[type=range]{height:24px}
           <li><svg class="ico"><use href="#i-check"/></svg>Best time to leave, in and home</li>
           <li><svg class="ico"><use href="#i-check"/></svg>What to wear for each ride</li>
         </ul>
-        <a class="btn" href="#download">Get it in the app <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn" data-get href="#download">Get it in the app <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
     <p class="pnote" id="pnote">App Store prices. Google Play prices can differ slightly, and the app always shows the exact price in your currency before you buy.</p>
@@ -1052,7 +1210,7 @@ input[type=range]{height:24px}
 <!-- FAQ -->
 <section class="faq" id="faq">
   <div class="wrap fgrid">
-    <div><span class="kick rv">FAQ</span><h2 class="rv d1" style="margin-top:18px">Good <span class="it">questions.</span></h2></div>
+    <div><h2 class="rv d1">Good questions.</h2></div>
     <div class="rv d1">
       <details class="q"><summary>How is RideCast different from a weather app?<span class="pl"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>A weather app gives you the raw forecast. RideCast reads it the way a rider would, checks every hour against your own limits, and gives you a score and a clear verdict.</p></details>
       <details class="q"><summary>Is it only for cyclists?<span class="pl"><svg class="ico"><use href="#i-plus"/></svg></span></summary><p>No. RideCast works for cyclists and motorbike riders, and scores the weather differently for each.</p></details>
@@ -1070,7 +1228,7 @@ input[type=range]{height:24px}
   <svg class="winds" viewBox="0 0 600 720" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1">
     <path d="M-40 120 C 120 90, 260 160, 420 120 S 620 90, 700 110"/><path d="M-40 260 C 140 230, 280 290, 460 250 S 640 240, 700 270"/><path d="M-40 400 C 100 370, 300 440, 450 390 S 620 370, 700 400"/><path d="M-40 520 C 160 490, 280 550, 430 520 S 640 500, 700 530"/><path d="M-40 630 C 120 610, 300 670, 460 630 S 640 610, 700 640"/>
   </svg>
-  <div class="avail rv"><img src="img/v2/icon-512.png" alt="" width="34" height="34"><span><b>Free on iPhone &amp; Android</b><small>Ride weather, scored for you</small></span><span class="plats"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 18.5V10h12v8.5a1.5 1.5 0 0 1-1.5 1.5H16v2.25a1.25 1.25 0 0 1-2.5 0V20h-3v2.25a1.25 1.25 0 0 1-2.5 0V20h-.5A1.5 1.5 0 0 1 6 18.5zM3.75 10a1.25 1.25 0 0 1 2.5 0v5a1.25 1.25 0 0 1-2.5 0zm14 0a1.25 1.25 0 0 1 2.5 0v5a1.25 1.25 0 0 1-2.5 0zM6.1 9a6 6 0 0 1 3.1-4.6l-.9-1.6a.4.4 0 0 1 .7-.4l.93 1.65a6.1 6.1 0 0 1 4.14 0l.93-1.65a.4.4 0 0 1 .7.4l-.9 1.6A6 6 0 0 1 17.9 9zm3.4-2.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm5 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg></span></span></div>
+  <div class="avail rv"><img src="img/v2/icon-120.webp" alt="" loading="lazy" width="34" height="34"><span><b>Free on iPhone &amp; Android</b><small>Ride weather, scored for you</small></span><span class="plats"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 18.5V10h12v8.5a1.5 1.5 0 0 1-1.5 1.5H16v2.25a1.25 1.25 0 0 1-2.5 0V20h-3v2.25a1.25 1.25 0 0 1-2.5 0V20h-.5A1.5 1.5 0 0 1 6 18.5zM3.75 10a1.25 1.25 0 0 1 2.5 0v5a1.25 1.25 0 0 1-2.5 0zm14 0a1.25 1.25 0 0 1 2.5 0v5a1.25 1.25 0 0 1-2.5 0zM6.1 9a6 6 0 0 1 3.1-4.6l-.9-1.6a.4.4 0 0 1 .7-.4l.93 1.65a6.1 6.1 0 0 1 4.14 0l.93-1.65a.4.4 0 0 1 .7.4l-.9 1.6A6 6 0 0 1 17.9 9zm3.4-2.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm5 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg></span></span></div>
   <h2 class="rv">See you <span class="it">out there.</span></h2>
   <p class="rv d1">Set your limits once and get a straight answer every morning.</p>
   <div class="badges on-dark rv d2"><a class="store" href="https://apps.apple.com/nz/app/ridecast-ride-smarter/id6762062579"><svg viewBox="0 0 24 24" fill="#000"><path d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg><span class="t"><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=co.ridecast.app"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M3.6 2.1C3.3 2.4 3.1 2.9 3.1 3.5v17c0 .6.2 1.1.5 1.4l.1.1L13.3 12.6v-.2L3.7 2z"/><path fill="#FBBC04" d="M16.5 15.8l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#34A853" d="M16.6 15.7L13.3 12.4 3.6 22.1c.4.4 1 .4 1.7.1z"/><path fill="#4285F4" d="M3.6 2.1l9.7 9.7 3.3-3.3-11.3-6.5c-.6-.4-1.2-.3-1.7.1"/></svg><span class="t"><small>Get it on</small><b>Google Play</b></span></a></div>
@@ -1208,9 +1366,23 @@ document.querySelectorAll('form[data-subscribe]').forEach(function(f){
   var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-45% 0px -50% 0px'});
   $$('main > section').forEach(function(s){so.observe(s)});
 
-  /* reveal */
+  /* phone menu */
+  var bg=$('#burger'),mn=$('#menu');
+  function menu(o){mn.hidden=!o;bg.setAttribute('aria-expanded',o);nav.classList.toggle('open',o)}
+  bg.addEventListener('click',function(){menu(mn.hidden)});
+  $$('a',mn).forEach(function(a){a.addEventListener('click',function(){menu(false);if(a.hash===location.hash)openHash()})});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&!mn.hidden){menu(false);bg.focus()}});
+  document.addEventListener('click',function(e){if(!mn.hidden&&!nav.contains(e.target))menu(false)});
+
+  /* on a phone, "Get the app" goes straight to that phone's store */
+  var ua=navigator.userAgent,shop=/android/i.test(ua)?'play.google.com':/iphone|ipod/i.test(ua)?'apps.apple.com':'';
+  var own=shop&&$('.store[href*="'+shop+'"]');
+  if(own)$$('[data-get]').forEach(function(a){a.href=own.href});
+  try{$('#lockDate').textContent=new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+
+  /* arrivals: starts the lock screen notifications. Nothing on the page is hidden waiting for this. */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  $$('.rv,#stage,#lock').forEach(function(el){io.observe(el)});
+  $$('#lock').forEach(function(el){io.observe(el)});
 
   /* counter */
   function count(el,to,ms){var from=+el.textContent||0,t0=performance.now();if(reduce){el.textContent=to;return}(function f(t){var k=Math.min(1,(t-t0)/(ms||900));k=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(t0)}
@@ -1226,16 +1398,16 @@ document.querySelectorAll('form[data-subscribe]').forEach(function(f){
   function fill(i){var p=(i.value-i.min)/(i.max-i.min)*100;i.style.setProperty('--f',p+'%')}
   function calc(){
     var l=L[rider],w=+sl.w.value,g=+sl.g.value,r=+sl.r.value,t=+sl.t.value;
-    $('#o-wind').innerHTML=w+' km/h<span class=lim> / '+l.w+'</span>';$('#o-gust').innerHTML=g+' km/h<span class=lim> / '+l.g+'</span>';$('#o-rain').innerHTML=r+'%<span class=lim> / '+l.r+'</span>';$('#o-temp').innerHTML=t+'°<span class=lim> / min '+l.t+'°</span>';
+    $('#o-wind').innerHTML=w+' km/h<span class=lim> (limit '+l.w+')</span>';$('#o-gust').innerHTML=g+' km/h<span class=lim> (limit '+l.g+')</span>';$('#o-rain').innerHTML=r+'%<span class=lim> (limit '+l.r+'%)</span>';$('#o-temp').innerHTML=t+'°<span class=lim> (min '+l.t+'°)</span>';
     $('#h-wind').textContent='Your limit: '+l.w+' km/h';$('#h-gust').textContent='Your limit: '+l.g+' km/h';$('#h-rain').textContent='Your limit: '+l.r+'%';$('#h-temp').textContent='Your minimum: '+l.t+'°';
     var cold=t<l.t?Math.min(40,(l.t-t)*6):t<l.t+4?(l.t+4-t)*2:0, hot=t>30?Math.min(30,(t-30)*4):0;
     var s=100-pen(w,l.w,32)-pen(g,l.g,28)-pen(r,l.r,38)-cold-hot;
     if(w>l.w*1.25||g>l.g*1.25||r>90)s=Math.min(s,40);
     s=Math.max(0,Math.min(100,Math.round(s)));
     var ring=$('#labRing'),fg=$('.fg',ring),v=$('#labV'),col,txt,ttl;
-    if(s>=75){col='var(--go)';v.className='verdict ok';txt='GO RIDE';ttl=s>=90?'Good riding. Get out there.':'A good day, with a little wind.'}
-    else if(s>=50){col='var(--maybe)';v.className='verdict close';txt='RIDEABLE';ttl='Doable, but pick your moment.'}
-    else{col='var(--stay)';v.className='verdict over';txt='STAY IN';ttl='Not today. Leave the bike at home.'}
+    if(s>=75){col='var(--go)';v.className='verdict ok';txt='Go ride';ttl=s>=90?'Good riding. Get out there.':'A good day, with a little wind.'}
+    else if(s>=50){col='var(--maybe)';v.className='verdict close';txt='Rideable';ttl='Doable, but pick your moment.'}
+    else{col='var(--stay)';v.className='verdict over';txt='Stay in';ttl='Not today. Leave the bike at home.'}
     ring.style.setProperty('--p',s);fg.style.stroke=col;$('span',v).textContent=txt;$('#labT').textContent=ttl;count($('#labN'),s,500);
     var rows=[['i-wind','Wind',stat(w,l.w)],['i-gust','Gusts',stat(g,l.g)],['i-drop','Rain',stat(r,l.r)],['i-thermo','Temperature',t<l.t?['over','Too cold']:t<l.t+4?['close','Chilly']:t>30?['close','Hot']:['ok','Good']]];
     $('#labWhy').innerHTML=rows.map(function(x){return '<div><svg class="ico"><use href="#'+x[0]+'"/></svg>'+x[1]+'<em class="'+x[2][0]+'">'+x[2][1]+'</em></div>'}).join('');
@@ -1253,20 +1425,28 @@ document.querySelectorAll('form[data-subscribe]').forEach(function(f){
     {n:'Your ride, your limits',w:'Made for you',img:'profile',alt:'Profile with rider type, limits and notification time',bg:'linear-gradient(160deg,#1E3A8A,#0A1633)',t:"Bicycle or motorbike, your town, your alert time. Set how much wind and rain you'll put up with and RideCast scores the day for you."},
     {n:'Keep the streak going',w:'Ride log',img:'rides',alt:'Ride log with rides logged and forecast ratings',bg:'linear-gradient(160deg,#F59E0B,#C2410C)',t:'Log your rides in a tap, tell us if the forecast was right, build streaks and earn 50 badges along the way.'}
   ];
-  SCR.forEach(function(x){var i=new Image();i.src='img/v4/'+x.img+'.jpg'});
-  var tabs=$$('.tabs button'),sP=$('#sPanel'),sI=$('#sImg'),cur=-1,sTimer=null;
+  var tabs=$$('.tabs button'),sP=$('#sPanel'),sI=$('#sImg'),cur=-1,sTimer=null,sSwap=null;
   function showS(n){if(n===cur)return;cur=n;var x=SCR[n];
     tabs.forEach(function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
     sP.style.background=x.bg;$('#sName').textContent=x.n;$('#sWhen').textContent=x.w;$('#sText').textContent=x.t;
-    sI.style.opacity=0;setTimeout(function(){sI.src='img/v4/'+x.img+'.jpg';sI.alt=x.alt;sI.style.opacity=1},reduce?0:200)}
-  tabs.forEach(function(b,i){b.addEventListener('click',function(){clearInterval(sTimer);showS(i)});
-    b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();clearInterval(sTimer);var j=(cur+k+tabs.length)%tabs.length;showS(j);tabs[j].focus()})});
-  showS(0);
-  if(!reduce){new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();sTimer=setInterval(function(){if(!document.hidden)showS((cur+1)%SCR.length)},5000)}},{threshold:.4}).observe(sP)}
+    sI.style.opacity=0;clearTimeout(sSwap);sSwap=setTimeout(function(){setImg(sI,x.img);sI.alt=x.alt;(sI.decode?sI.decode().catch(function(){}):Promise.resolve()).then(function(){sI.style.opacity=1})},reduce?0:200);
+    var on=tabs[n],row=on.parentNode;row.scrollTo({left:on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
+  function setImg(el,n){el.srcset='img/v4/'+n+'-480.webp 480w, img/v4/'+n+'-780.webp 780w';el.src='img/v4/'+n+'-780.webp'}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){halt();showS(i)});
+    b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();halt();var j=(cur+k+tabs.length)%tabs.length;showS(j);tabs[j].focus()})});
+  /* Hold room for the longest screen, so the page below never moves when the copy changes. */
+  function reserve(){var box=$('#sPane'),keep=cur;box.style.minHeight='';var m=0;SCR.forEach(function(x){$('#sName').textContent=x.n;$('#sWhen').textContent=x.w;$('#sText').textContent=x.t;m=Math.max(m,box.offsetHeight)});
+    var x=SCR[Math.max(keep,0)];$('#sName').textContent=x.n;$('#sWhen').textContent=x.w;$('#sText').textContent=x.t;box.style.minHeight=m+'px'}
+  var touched=false;function halt(){touched=true;clearInterval(sTimer);$('#sPane').setAttribute('aria-live','polite')}
+  showS(0);reserve();var rw=innerWidth;addEventListener('resize',function(){if(innerWidth!==rw){rw=innerWidth;reserve()}});if(document.fonts)document.fonts.ready.then(reserve);
+  /* Turn the pages by itself only while it is on screen, and never again once someone picks a tab. */
+  new IntersectionObserver(function(es){clearInterval(sTimer);if(!es[0].isIntersecting)return;
+    SCR.forEach(function(x){setImg(new Image(),x.img)});
+    if(!reduce&&!touched)sTimer=setInterval(function(){if(!document.hidden)showS((cur+1)%SCR.length)},5000)},{threshold:.35}).observe(sP);
 
   /* commuter */
   var path=$('#routeP'),rd=$('#rider'),len=path.getTotalLength(),leg='in',t0=performance.now(),auto=true;
-  var LEG={in:{n:92,c:'go',tag:'RIDE IN · GO',h:'Leave at 7am',p:'Tailwind +6 pts · dry all morning'},home:{n:64,c:'maybe',tag:'RIDE HOME · MAYBE',h:'Leave at 4pm',p:'Headwind −4 pts · rain from 5pm'}};
+  var LEG={in:{n:92,c:'go',tag:'Ride in: go',h:'Leave at 7am',p:'Tailwind +6 pts · dry all morning'},home:{n:64,c:'maybe',tag:'Ride home: maybe',h:'Leave at 4pm',p:'Headwind −4 pts · rain from 5pm'}};
   function setLeg(k){leg=k;var d=LEG[k],c=$('#legCard');$$('[data-leg]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.leg===k)});c.className='leg '+d.c;$('.ring',c).style.setProperty('--p',d.n);count($('#legN'),d.n,700);$('#legTag').textContent=d.tag;$('#legH').textContent=d.h;$('#legP').textContent=d.p;t0=performance.now()}
   $$('[data-leg]').forEach(function(b){b.addEventListener('click',function(){auto=false;setLeg(b.dataset.leg)})});
   function ride(t){var dur=leg==='in'?4200:5600,k=((t-t0)%dur)/dur;var e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;var p=path.getPointAtLength((leg==='in'?e:1-e)*len);rd.setAttribute('transform','translate('+p.x+' '+p.y+')');requestAnimationFrame(ride)}
@@ -1291,6 +1471,9 @@ document.querySelectorAll('form[data-subscribe]').forEach(function(f){
   var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
   setCur(/^Pacific\/(Auckland|Chatham)/.test(tz)?'NZD':/^Europe\/(London|Belfast|Guernsey|Jersey|Isle_of_Man)/.test(tz)?'GBP':/^(America|US)\//.test(tz)?'USD':'NZD');
 })();
+(function(){var t=document.querySelector('.scores .track');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  setInterval(function(){if(document.hidden)return;t.classList.add('out');setTimeout(function(){
+    var n=innerWidth<=640?1:innerWidth<=960?2:3;while(n--)t.appendChild(t.firstElementChild);t.classList.remove('out')},300)},4000)})();
 </script>
 </body>
 </html>
