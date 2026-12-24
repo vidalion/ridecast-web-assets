@@ -386,7 +386,7 @@ input[type=range]:focus-visible{outline:2px solid var(--blue);outline-offset:4px
 .final{margin:0 clamp(8px,1.5vw,20px);border-radius:44px;background:radial-gradient(120% 90% at 50% 0%,#5B97FA 0%,#2563EB 45%,#1739A8 100%);color:#fff;text-align:center;padding:clamp(80px,11vw,150px) var(--gut);overflow:hidden;isolation:isolate}
 .final .winds{opacity:.4}
 .final h2{font-size:clamp(56px,10vw,150px);letter-spacing:-.05em;line-height:.88;font-variation-settings:"opsz" 96,"wdth" 82;position:relative}
-.final h2 .it{color:#CFE0FF}
+.final h2 .yg{color:#CFE0FF}
 .final p{color:#DCE7FF;font-size:20px;margin:24px auto 36px;max-width:30em;position:relative}
 .final .badges{justify-content:center;position:relative}
 .sub-form{position:relative;margin:56px auto 0;max-width:520px;padding-top:36px;border-top:1px solid rgba(255,255,255,.2)}
@@ -883,6 +883,55 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px}
 .scores .sc>span{align-self:start}
 @media (max-width:1100px){.scores .sc>span{min-height:2.7em}}
 @media (min-width:380px) and (max-width:640px){.scores .sc>span{min-height:0;white-space:nowrap;font-size:14.5px}}
+
+/* ===== rider story opening ===== */
+.story{padding:48px 0 72px}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:48px 60px;align-items:center}
+.story-pic{--h:clamp(480px,calc(100svh - 200px),620px);position:relative;height:var(--h)}
+.story-pic .rider{position:absolute;left:0;top:0;width:74%;height:100%;object-fit:cover;object-position:50% 8%;border-radius:36px}
+.story-pic .phone{--w:calc(var(--h)*.41);position:absolute;right:0;bottom:calc(var(--h)*.05)}
+.story .who{font-weight:600;font-size:17px;color:var(--ink2)}
+.story h1{font-size:clamp(68px,7.4vw,108px);font-variation-settings:"opsz" 96,"wdth" 90;letter-spacing:-.042em;line-height:.9;margin:18px 0 24px}
+.story h1 .yg{display:block;color:var(--blue)}
+.story blockquote{margin:26px 0 30px;padding-left:18px;border-left:4px solid var(--blue);max-width:30em}
+.story blockquote p{font-size:20px;line-height:1.4;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}
+.story cite{display:block;font-style:normal;font-size:16px;color:var(--mute);margin-top:6px}
+.story .badges{display:flex;gap:10px;margin:0;justify-content:flex-start}
+.story .perks{grid-column:1/-1;grid-template-columns:repeat(4,auto);justify-content:space-between;max-width:none;margin:0;padding-top:28px}
+@media (max-width:1000px){.story .perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .story{padding:14px 0 44px}
+  .story .wrap{display:block}
+  .story-pic{--h:clamp(210px,36svh,460px);max-width:560px;margin:0 auto}
+  .story-pic .rider{width:72%;border-radius:26px}
+  .story-txt{max-width:560px;margin:16px auto 0;display:flex;flex-direction:column}
+  .story .badges{order:4}.story blockquote{order:5}
+  .story .who{font-size:15px}
+  .story h1{font-size:clamp(33px,10.7vw,68px);margin:4px 0 10px;white-space:nowrap}
+  .story h1 .yg{display:inline}
+  .story .lede{font-size:17px;line-height:1.45}
+  .story blockquote{margin:22px 0 0;padding-left:14px}
+  .story .lede{margin-bottom:16px}
+  .story blockquote p{font-size:17px;line-height:1.35}
+  .story cite{font-size:15px;margin-top:3px}
+  .story .badges{gap:8px;flex-wrap:nowrap}
+  .story .store{flex:1 1 0;min-width:0;padding:0 10px;justify-content:center}
+  .story .store b{font-size:clamp(15px,4.5vw,18px);white-space:nowrap}.story .store small{white-space:nowrap}
+  .story .store svg{flex:none}
+  .story .perks{margin:26px auto 0;padding-top:20px;max-width:560px}
+}
+/* QR code: computers only */
+.qr{display:none}
+@media (min-width:861px) and (hover:hover) and (pointer:fine){
+  .qr{display:flex;align-items:center;gap:14px;margin-top:18px;text-align:left}
+  .qr svg{width:104px;height:104px;flex:none;background:#fff;border-radius:14px}
+  .qr p{margin:0;font-size:16px;line-height:1.4;color:var(--ink2)}
+  .final .qr{justify-content:center;margin-top:24px;position:relative}
+  .final .qr p{color:#fff}
+}
+@media (max-width:420px){.legtabs button{white-space:nowrap;padding-left:4px;padding-right:4px;gap:5px}}
+@media (max-width:359px){.legtabs button{font-size:12.5px;letter-spacing:-.01em}}
+@media (max-width:359px){.story .store{padding:0 6px;gap:7px}.story .store svg{width:20px;height:20px}.story .store small{font-size:11px}}
 </style>
 </head>
 <body>
@@ -938,55 +987,75 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px}
 </header>
 
 <main id="top">
-<!-- HERO -->
-<section class="hero">
-  <svg class="winds hw" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-60 90 C 200 50, 420 130, 700 90 S 1100 60, 1280 90"/>
-    <path d="M-60 200 C 260 160, 520 240, 820 190 S 1140 180, 1280 210"/>
-    <path d="M-60 320 C 180 290, 500 370, 760 320 S 1120 300, 1280 330"/>
-    <path d="M-60 430 C 240 400, 460 470, 740 430 S 1100 410, 1280 440"/>
-  </svg>
+<!-- HERO: rider story. rider-standin.webp is an AI-made stand-in; Jessie chose to keep it for now (25 Dec 2026); swap when a real rider photo arrives. -->
+<section class="story">
   <div class="wrap">
-    <span class="kick rv">For cyclists and motorbike riders</span>
-    <h1 class="rv d1">Should you ride <span class="it">today?</span></h1>
-    <p class="lede rv d2">RideCast checks the wind, gusts, rain and temperature against your own limits, then gives you one score and one clear answer.</p>
-    <div class="badges rv d2"><a class="store" href="https://apps.apple.com/nz/app/ridecast-ride-smarter/id6762062579"><svg viewBox="0 0 24 24" fill="#000"><path d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg><span class="t"><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=co.ridecast.app"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M3.6 2.1C3.3 2.4 3.1 2.9 3.1 3.5v17c0 .6.2 1.1.5 1.4l.1.1L13.3 12.6v-.2L3.7 2z"/><path fill="#FBBC04" d="M16.5 15.8l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#34A853" d="M16.6 15.7L13.3 12.4 3.6 22.1c.4.4 1 .4 1.7.1z"/><path fill="#4285F4" d="M3.6 2.1l9.7 9.7 3.3-3.3-11.3-6.5c-.6-.4-1.2-.3-1.7.1"/></svg><span class="t"><small>Get it on</small><b>Google Play</b></span></a></div>
-    <div class="perks rv d3">
+    <div class="story-pic">
+      <img class="rider" src="img/v5/rider-standin.webp" width="720" height="1280" alt="A cyclist riding a coastal path" fetchpriority="high">
+      <div class="phone"><div class="scr" style="--sb:#fff"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v5/home-dec-880.webp" srcset="img/v5/home-dec-480.webp 480w, img/v5/home-dec-880.webp 880w" sizes="(max-width:900px) 180px, 280px" width="880" height="1788" alt="RideCast showing 97 out of 100: go ride, light winds and dry" fetchpriority="high"></div></div>
+    </div>
+    <div class="story-txt">
+      <span class="who">For cyclists and motorbike riders</span>
+      <h1>Know&nbsp;before <span class="yg">you&nbsp;go.</span></h1>
+      <p class="lede">RideCast checks the weather against your own limits and gives you one clear answer: ride, or not today.</p>
+      <blockquote><p>“It’s made the decision to ride so much easier. I ride more now because of it.”</p><cite>Sam, Wellington</cite></blockquote>
+      <div class="badges"><a class="store" href="https://apps.apple.com/nz/app/ridecast-ride-smarter/id6762062579"><svg viewBox="0 0 24 24" fill="#000"><path d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg><span class="t"><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=co.ridecast.app"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M3.6 2.1C3.3 2.4 3.1 2.9 3.1 3.5v17c0 .6.2 1.1.5 1.4l.1.1L13.3 12.6v-.2L3.7 2z"/><path fill="#FBBC04" d="M16.5 15.8l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#34A853" d="M16.6 15.7L13.3 12.4 3.6 22.1c.4.4 1 .4 1.7.1z"/><path fill="#4285F4" d="M3.6 2.1l9.7 9.7 3.3-3.3-11.3-6.5c-.6-.4-1.2-.3-1.7.1"/></svg><span class="t"><small>Get it on</small><b>Google Play</b></span></a></div>
+      <div class="qr"><svg viewBox="-3 -3 31 31" shape-rendering="crispEdges" role="img" aria-label="QR code to download RideCast"><path fill="#0B1220" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg><p>Scan with your phone<br>to get the app</p></div>
+    </div>
+    <div class="perks">
         <div><span class="pt"><svg class="ico"><use href="#i-bike"/></svg></span><p><b>Bike or motorbike</b><small>Scored for how you ride</small></p></div>
         <div><span class="pt"><svg class="ico"><use href="#i-pin"/></svg></span><p><b>Built for NZ weather</b><small>Any town or city</small></p></div>
         <div><span class="pt"><svg class="ico"><use href="#i-user-off"/></svg></span><p><b>No account</b><small>Open it and go</small></p></div>
         <div><span class="pt"><svg class="ico"><use href="#i-ad-off"/></svg></span><p><b>No ads</b><small>Not now, not ever</small></p></div>
       </div>
-    <div class="trio" aria-hidden="true">
-      <div class="phone p1"><div class="scr" style="--sb:#fff"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/commuter-780.webp" srcset="img/v4/commuter-480.webp 480w, img/v4/commuter-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt=""></div></div>
-      <div class="phone p2"><div class="scr" style="--sb:#fff"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/home-780.webp" srcset="img/v4/home-480.webp 480w, img/v4/home-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt="" fetchpriority="high"></div></div>
-      <div class="phone p3"><div class="scr" style="--sb:#fff"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img src="img/v4/forecast-780.webp" srcset="img/v4/forecast-480.webp 480w, img/v4/forecast-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt=""></div></div>
-    </div>
   </div>
 </section>
 
 <div class="scores" aria-hidden="true"><p class="eg">Example scores</p><div class="track"><span class="sc" style="--c:var(--go)"><b>92</b><em>Wellington</em><span>Go ride · light winds, dry until 5pm</span></span><span class="sc" style="--c:var(--maybe)"><b>64</b><em>Christchurch</em><span>Ride home · headwind, leave by 4:30</span></span><span class="sc" style="--c:var(--go)"><b>88</b><em>Auckland</em><span>Ride in · tailwind, leave at 7:10</span></span><span class="sc" style="--c:var(--stay)"><b>31</b><em>Dunedin</em><span>Stay in · gusts to 70 km/h</span></span><span class="sc" style="--c:var(--go)"><b>95</b><em>Hamilton</em><span>Go ride · best time 6 to 10am</span></span><span class="sc" style="--c:var(--maybe)"><b>58</b><em>Nelson</em><span>Showers from 3pm · beat the rain</span></span><span class="sc" style="--c:var(--go)"><b>81</b><em>Tauranga</em><span>Go ride · warm, 22°</span></span><span class="sc" style="--c:var(--go)"><b>90</b><em>Napier</em><span>Ride in · dry all morning</span></span></div></div>
+
+<!-- MORNING -->
+<section class="morning" id="alerts">
+  <div class="wrap mgrid">
+    <div class="lock rv" id="lock" aria-label="Example lock screen with RideCast notifications">
+      <span class="sunup"></span>
+      <span class="date" id="lockDate">Monday morning</span>
+      <span class="time">6:45</span>
+      <div class="notif n1"><img src="img/v2/icon-120.webp" alt="" loading="lazy"><div><div class="h"><b>RideCast</b><span>now</span></div><p><strong>92 · Go ride.</strong> Light winds, dry until 5pm. Best time 6 to 10am.</p></div></div>
+      <div class="notif n2"><img src="img/v2/icon-120.webp" alt="" loading="lazy"><div><div class="h"><b>RideCast</b><span>Yesterday 7:00 pm</span></div><p>Tomorrow looks good: 92 · Go ride. Rain arrives after 5pm.</p></div></div>
+    </div>
+    <div>
+      <h2 class="rv d1" style="margin:18px 0 22px">Know before the kettle boils.</h2>
+      <p class="lede rv d2">One notification at the time you choose, with today's score and what to expect. No need to open the app on a good day.</p>
+      <div class="facts">
+        <div class="fact rv"><svg class="ico"><use href="#i-bell"/></svg><b>Your time, your days</b><span>Plus an optional heads-up the evening before</span></div>
+        <div class="fact rv d1"><svg class="ico"><use href="#i-pin"/></svg><b>Any NZ town</b><span>Or save a few and switch between them</span></div>
+        <div class="fact rv d2"><svg class="ico"><use href="#i-jacket"/></svg><b>What to wear</b><span>For each ride, with Commuter Mode</span></div>
+        <div class="fact rv d3"><svg class="ico"><use href="#i-clock"/></svg><b>Best time to go</b><span>When the window is short, you'll know</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- TOUR -->
 <section class="tour" id="screens">
   <div class="wrap">
     <div class="screens-panel rv" id="sPanel">
       <div>
-        <h2 style="max-width:11em">Everything you need before you clip in.</h2>
+        <h2 style="max-width:11em">Everything you need before you ride.</h2>
         <div class="tabs" role="tablist" aria-label="Screens in the app">
           <button role="tab" data-s="0" style="--c:#2563EB"><i></i>Today</button>
-          <button role="tab" data-s="1" style="--c:#4F46E5"><i></i>Forecast</button>
-          <button role="tab" data-s="2" style="--c:#16A34A"><i></i>Commute</button>
-          <button role="tab" data-s="3" style="--c:#0A1633"><i></i>Your limits</button>
-          <button role="tab" data-s="4" style="--c:#D97706"><i></i>Ride log</button>
+          <button role="tab" data-s="1" style="--c:#2563EB"><i></i>Forecast</button>
+          <button role="tab" data-s="2" style="--c:#2563EB"><i></i>Commute</button>
+          <button role="tab" data-s="3" style="--c:#2563EB"><i></i>Your limits</button>
+          <button role="tab" data-s="4" style="--c:#2563EB"><i></i>Ride log</button>
         </div>
         <div class="scr-copy" id="sPane" role="tabpanel" aria-live="off">
-          <h3 id="sName">One score, every morning</h3>
+          <h3 id="sName">One score, every day</h3>
           <span class="mono" id="sWhen">Today</span>
           <p id="sText">Open the app and the answer is the first thing you see: today's score, the verdict and a one-line reason.</p>
         </div>
       </div>
-      <div class="stage2"><div class="phone"><div class="scr" style="--sb:#fff"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img id="sImg" src="img/v4/home-780.webp" srcset="img/v4/home-480.webp 480w, img/v4/home-780.webp 780w" sizes="(max-width:860px) 230px, 310px" width="780" height="1585" alt="Today screen with a score of 100" fetchpriority="low"></div></div></div>
+      <div class="stage2"><div class="phone"><div class="scr" style="--sb:#fff"><div class="sbar"><span>9:41</span><i class="isl"></i><span class="sic"><svg viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx=".7" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx=".7" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx=".7" fill="currentColor"/></svg><svg viewBox="0 0 15 11"><path d="M7.5 2.2c2 0 3.9.8 5.3 2.1l1.1-1.2A9.2 9.2 0 0 0 7.5.5 9.2 9.2 0 0 0 1.1 3.1l1.1 1.2a7.6 7.6 0 0 1 5.3-2.1zm0 3.3c1.1 0 2.2.4 3 1.2l1.1-1.2a5.9 5.9 0 0 0-8.2 0l1.1 1.2c.8-.8 1.9-1.2 3-1.2zm0 3.3c-.5 0-1 .2-1.3.5l1.3 1.4 1.3-1.4c-.3-.3-.8-.5-1.3-.5z" fill="currentColor"/></svg><svg viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="8" rx="2" fill="currentColor"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4z" fill="currentColor" opacity=".45"/></svg></span></div><img id="sImg" src="img/v5/home-dec-880.webp" srcset="img/v5/home-dec-480.webp 480w, img/v5/home-dec-880.webp 880w" sizes="(max-width:860px) 230px, 310px" width="880" height="1788" alt="Today screen with a score of 97" fetchpriority="low"></div></div></div>
     </div>
   </div>
 </section>
@@ -1105,29 +1174,6 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px}
   </div>
 </section>
 
-<!-- MORNING -->
-<section class="morning" id="alerts">
-  <div class="wrap mgrid">
-    <div class="lock rv" id="lock" aria-label="Example lock screen with RideCast notifications">
-      <span class="sunup"></span>
-      <span class="date" id="lockDate">Monday morning</span>
-      <span class="time">6:45</span>
-      <div class="notif n1"><img src="img/v2/icon-120.webp" alt="" loading="lazy"><div><div class="h"><b>RideCast</b><span>now</span></div><p><strong>92 · Go ride.</strong> Light winds, dry until 5pm. Best time 6 to 10am.</p></div></div>
-      <div class="notif n2"><img src="img/v2/icon-120.webp" alt="" loading="lazy"><div><div class="h"><b>RideCast</b><span>Yesterday 7:00 pm</span></div><p>Tomorrow looks good: 92 · Go ride. Rain arrives after 5pm.</p></div></div>
-    </div>
-    <div>
-      <h2 class="rv d1" style="margin:18px 0 22px">Know before the kettle boils.</h2>
-      <p class="lede rv d2">One notification at the time you choose, with today's score and what to expect. No need to open the app on a good day.</p>
-      <div class="facts">
-        <div class="fact rv"><svg class="ico"><use href="#i-bell"/></svg><b>Your time, your days</b><span>Plus an optional heads-up the evening before</span></div>
-        <div class="fact rv d1"><svg class="ico"><use href="#i-pin"/></svg><b>Any NZ town</b><span>Or save a few and switch between them</span></div>
-        <div class="fact rv d2"><svg class="ico"><use href="#i-jacket"/></svg><b>What to wear</b><span>For each ride, with Commuter Mode</span></div>
-        <div class="fact rv d3"><svg class="ico"><use href="#i-clock"/></svg><b>Best time to go</b><span>When the window is short, you'll know</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- BENTO -->
 <section class="bento" id="more">
   <div class="wrap">
@@ -1229,9 +1275,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px}
     <path d="M-40 120 C 120 90, 260 160, 420 120 S 620 90, 700 110"/><path d="M-40 260 C 140 230, 280 290, 460 250 S 640 240, 700 270"/><path d="M-40 400 C 100 370, 300 440, 450 390 S 620 370, 700 400"/><path d="M-40 520 C 160 490, 280 550, 430 520 S 640 500, 700 530"/><path d="M-40 630 C 120 610, 300 670, 460 630 S 640 610, 700 640"/>
   </svg>
   <div class="avail rv"><img src="img/v2/icon-120.webp" alt="" loading="lazy" width="34" height="34"><span><b>Free on iPhone &amp; Android</b><small>Ride weather, scored for you</small></span><span class="plats"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 18.5V10h12v8.5a1.5 1.5 0 0 1-1.5 1.5H16v2.25a1.25 1.25 0 0 1-2.5 0V20h-3v2.25a1.25 1.25 0 0 1-2.5 0V20h-.5A1.5 1.5 0 0 1 6 18.5zM3.75 10a1.25 1.25 0 0 1 2.5 0v5a1.25 1.25 0 0 1-2.5 0zm14 0a1.25 1.25 0 0 1 2.5 0v5a1.25 1.25 0 0 1-2.5 0zM6.1 9a6 6 0 0 1 3.1-4.6l-.9-1.6a.4.4 0 0 1 .7-.4l.93 1.65a6.1 6.1 0 0 1 4.14 0l.93-1.65a.4.4 0 0 1 .7.4l-.9 1.6A6 6 0 0 1 17.9 9zm3.4-2.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5zm5 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5z"/></svg></span></span></div>
-  <h2 class="rv">See you <span class="it">out there.</span></h2>
+  <h2 class="rv">See you <span class="yg">out&nbsp;there.</span></h2>
   <p class="rv d1">Set your limits once and get a straight answer every morning.</p>
   <div class="badges on-dark rv d2"><a class="store" href="https://apps.apple.com/nz/app/ridecast-ride-smarter/id6762062579"><svg viewBox="0 0 24 24" fill="#000"><path d="M17.05 12.04c-.03-2.6 2.12-3.84 2.22-3.9-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.88 2.65 3.22 2.6 1.29-.05 1.78-.83 3.34-.83 1.56 0 2 .83 3.37.81 1.39-.03 2.27-1.27 3.12-2.53.98-1.45 1.39-2.85 1.41-2.93-.03-.01-2.71-1.04-2.74-4.12-.02-2.58 2.11-3.82 2.21-3.88M14.6 4.5c.71-.87 1.19-2.07 1.06-3.27-1.02.04-2.27.68-3.01 1.54-.66.76-1.24 1.99-1.09 3.16 1.14.09 2.31-.58 3.04-1.43"/></svg><span class="t"><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=co.ridecast.app"><svg viewBox="0 0 24 24"><path fill="#EA4335" d="M3.6 2.1C3.3 2.4 3.1 2.9 3.1 3.5v17c0 .6.2 1.1.5 1.4l.1.1L13.3 12.6v-.2L3.7 2z"/><path fill="#FBBC04" d="M16.5 15.8l-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#34A853" d="M16.6 15.7L13.3 12.4 3.6 22.1c.4.4 1 .4 1.7.1z"/><path fill="#4285F4" d="M3.6 2.1l9.7 9.7 3.3-3.3-11.3-6.5c-.6-.4-1.2-.3-1.7.1"/></svg><span class="t"><small>Get it on</small><b>Google Play</b></span></a></div>
+  <div class="qr"><svg viewBox="-3 -3 31 31" shape-rendering="crispEdges" role="img" aria-label="QR code to download RideCast"><path fill="#0B1220" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg><p>Scan with your phone<br>to get the app</p></div>
   <form class="sub-form rv d3" data-subscribe novalidate>
     <label for="em">Get RideCast news, a few times a year</label>
     <div class="row"><input id="em" type="email" name="email" placeholder="you@email.com" autocomplete="email" required><button type="submit">Join</button></div>
@@ -1377,6 +1424,8 @@ document.querySelectorAll('form[data-subscribe]').forEach(function(f){
   /* on a phone, "Get the app" goes straight to that phone's store */
   var ua=navigator.userAgent,shop=/android/i.test(ua)?'play.google.com':/iphone|ipod/i.test(ua)?'apps.apple.com':'';
   var own=shop&&$('.store[href*="'+shop+'"]');
+  /* the QR code opens ridecast.co/?get, which goes straight to that phone's store */
+  if(own&&/[?&]get\b/.test(location.search))location.replace(own.href);
   if(own)$$('[data-get]').forEach(function(a){a.href=own.href});
   try{$('#lockDate').textContent=new Date().toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
 
@@ -1419,19 +1468,24 @@ document.querySelectorAll('form[data-subscribe]').forEach(function(f){
 
   /* screens: a tab per screen swaps the copy, the picture and the panel's colour */
   var SCR=[
-    {n:'One score, every morning',w:'Today',img:'home',alt:'Today screen with a score of 100',bg:'linear-gradient(160deg,#3B82F6,#1D4ED8)',t:"Open the app and the answer is the first thing you see: today's score, the verdict and a one-line reason. The day strip shows the rest of the week at a glance."},
-    {n:'Plan your week of riding',w:'7-day forecast',img:'forecast',alt:'Seven-day forecast with every day scored',bg:'linear-gradient(160deg,#6366F1,#4338CA)',t:'Every day scored, hour by hour, with the wind, gusts and rain checked against your limits.'},
-    {n:'Your ride in and home, scored',w:'Commuter Mode',img:'commuter',alt:'Commute screen with ride in and ride home scores',bg:'linear-gradient(160deg,#22A35A,#15803D)',t:'Save your route and get a score and the best time to leave for each ride, with tailwinds and headwinds counted.'},
-    {n:'Your ride, your limits',w:'Made for you',img:'profile',alt:'Profile with rider type, limits and notification time',bg:'linear-gradient(160deg,#1E3A8A,#0A1633)',t:"Bicycle or motorbike, your town, your alert time. Set how much wind and rain you'll put up with and RideCast scores the day for you."},
-    {n:'Keep the streak going',w:'Ride log',img:'rides',alt:'Ride log with rides logged and forecast ratings',bg:'linear-gradient(160deg,#F59E0B,#C2410C)',t:'Log your rides in a tap, tell us if the forecast was right, build streaks and earn 50 badges along the way.'}
+    {n:'One score, every day',w:'Today',img:'v5/home-dec',big:880,alt:'Today screen with a score of 97',bg:'linear-gradient(160deg,#3B82F6,#1D4ED8)',t:"Open the app and the answer is the first thing you see: today's score, the verdict and a one-line reason. The day strip shows the rest of the week at a glance."},
+    {n:'Plan your week of riding',w:'7-day forecast',img:'v4/forecast',alt:'Seven-day forecast with every day scored',bg:'linear-gradient(160deg,#377DF1,#1C4BD0)',t:'Every day scored, hour by hour, with the wind, gusts and rain checked against your limits.'},
+    {n:'Your ride in and home, scored',w:'Commuter Mode',img:'v4/commuter',alt:'Commute screen with ride in and ride home scores',bg:'linear-gradient(160deg,#3378EC,#1B48C8)',t:'Save your route and get a score and the best time to leave for each ride, with tailwinds and headwinds counted.'},
+    {n:'Your ride, your limits',w:'Made for you',img:'v4/profile',alt:'Profile with rider type, limits and notification time',bg:'linear-gradient(160deg,#2F73E7,#1A45C0)',t:"Bicycle or motorbike, your town, your alert time. Set how much wind and rain you'll put up with and RideCast scores the day for you."},
+    {n:'Keep the streak going',w:'Ride log',img:'v4/rides',alt:'Ride log with rides logged and forecast ratings',bg:'linear-gradient(160deg,#2B6EE2,#1942B8)',t:'Log your rides in a tap, tell us if the forecast was right, build streaks and earn 50 badges along the way.'}
   ];
-  var tabs=$$('.tabs button'),sP=$('#sPanel'),sI=$('#sImg'),cur=-1,sTimer=null,sSwap=null;
+  var tabs=$$('.tabs button'),sP=$('#sPanel'),sI=$('#sImg'),cur=-1,sTimer=null,first=true;
   function showS(n){if(n===cur)return;cur=n;var x=SCR[n];
     tabs.forEach(function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});
     sP.style.background=x.bg;$('#sName').textContent=x.n;$('#sWhen').textContent=x.w;$('#sText').textContent=x.t;
-    sI.style.opacity=0;clearTimeout(sSwap);sSwap=setTimeout(function(){setImg(sI,x.img);sI.alt=x.alt;(sI.decode?sI.decode().catch(function(){}):Promise.resolve()).then(function(){sI.style.opacity=1})},reduce?0:200);
-    var on=tabs[n],row=on.parentNode;row.scrollTo({left:on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
-  function setImg(el,n){el.srcset='img/v4/'+n+'-480.webp 480w, img/v4/'+n+'-780.webp 780w';el.src='img/v4/'+n+'-780.webp'}
+    var on=tabs[n],row=on.parentNode;row.scrollTo({left:on.offsetLeft-row.offsetLeft-(row.clientWidth-on.offsetWidth)/2,behavior:reduce?'auto':'smooth'});
+    if(first)first=false;else swapImg(x)}
+  /* the old screen stays up until the new one has loaded, so the phone is never empty */
+  function swapImg(x){var im=new Image();im.onload=function(){if(SCR[cur]!==x)return;
+      sI.style.opacity=reduce?1:.35;setImg(sI,x);sI.alt=x.alt;
+      setTimeout(function(){sI.style.opacity=1},reduce?0:120)};
+    im.sizes=sI.sizes;setImg(im,x)}
+  function setImg(el,x){var b='img/'+x.img+'-',w=x.big||780;el.srcset=b+'480.webp 480w, '+b+w+'.webp '+w+'w';el.src=b+w+'.webp'}
   tabs.forEach(function(b,i){b.addEventListener('click',function(){halt();showS(i)});
     b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();halt();var j=(cur+k+tabs.length)%tabs.length;showS(j);tabs[j].focus()})});
   /* Hold room for the longest screen, so the page below never moves when the copy changes. */
@@ -1441,7 +1495,7 @@ document.querySelectorAll('form[data-subscribe]').forEach(function(f){
   showS(0);reserve();var rw=innerWidth;addEventListener('resize',function(){if(innerWidth!==rw){rw=innerWidth;reserve()}});if(document.fonts)document.fonts.ready.then(reserve);
   /* Turn the pages by itself only while it is on screen, and never again once someone picks a tab. */
   new IntersectionObserver(function(es){clearInterval(sTimer);if(!es[0].isIntersecting)return;
-    SCR.forEach(function(x){setImg(new Image(),x.img)});
+    SCR.forEach(function(x){setImg(new Image(),x)});
     if(!reduce&&!touched)sTimer=setInterval(function(){if(!document.hidden)showS((cur+1)%SCR.length)},5000)},{threshold:.35}).observe(sP);
 
   /* commuter */
